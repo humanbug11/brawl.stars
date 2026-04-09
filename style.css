@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Noto+Sans+JP:wght@400;700;900&display=swap');
+
+:root {
+    --brawl-yellow: #FFD700;
+    --brawl-blue: #0072FF;
+    --brawl-bg: #0b0e14;
+    --rare: #56E837;
+    --super-rare: #46A3FF;
+    --epic: #D652FF;
+    --mythic: #FF4E4E;
+    --legendary: #FFFF3D;
+    --card-bg: #1a1f29;
+}
+
+/* Custom Typography */
+.brawl-font {
+    font-family: 'Luckiest Guy', cursive;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0px #000;
+}
+
+/* UI Elements */
+.shadow-glow {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.search-input {
+    background-color: #1a1f29;
+    border: 2px solid #2d3748;
+    border-radius: 12px;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    transition: all 0.3s ease;
+    width: 10rem;
+}
+
+@media (min-width: 640px) {
+    .search-input { width: 18rem; }
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--brawl-yellow);
+    background-color: #242b38;
+    box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.1);
+}
+
+.store-btn {
+    background: linear-gradient(to bottom, #FFD700, #FFA500);
+    color: black;
+    padding: 0.6rem 1.8rem;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    box-shadow: 0 4px 0 #b37700;
+    transition: all 0.1s;
+}
+
+.store-btn:hover {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #b37700;
+}
+
+/* Hero Section */
+.hero-section {
+    padding-top: 10rem;
+    padding-bottom: 6rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    background: radial-gradient(circle at center, #1e3a8a 0%, var(--brawl-bg) 70%);
+    position: relative;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    background-color: var(--brawl-yellow);
+    color: black;
+    border-radius: 6px;
+    font-weight: 900;
+    font-size: 0.8rem;
+    transform: skewX(-10deg);
+}
+
+/* Filtering */
+.filter-btn {
+    background-color: #2d3748;
+    padding: 0.7rem 1.5rem;
+    border-radius: 14px;
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    border: 2px solid transparent;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #a0aec0;
+}
+
+.filter-btn:hover {
+    color: white;
+    background-color: #4a5568;
+}
+
+.active-filter {
+    background-color: var(--brawl-yellow) !important;
+    color: black !important;
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+    border-color: white;
+}
+
+.border-rare { border-bottom: 6px solid var(--rare); }
+.border-super-rare { border-bottom: 6px solid var(--super-rare); }
+.border-epic { border-bottom: 6px solid var(--epic); }
+.border-mythic { border-bottom: 6px solid var(--mythic); }
+.border-legendary { border-bottom: 6px solid var(--legendary); }
+
+/* Brawler Grid and Cards */
+.brawler-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.brawler-card {
+    background-color: var(--card-bg);
+    border: 2px solid #2d3748;
+    border-radius: 2rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.brawler-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 2rem;
+    border: 2px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.brawler-card:hover {
+    transform: translateY(-12px);
+    z-index: 10;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+.brawler-card:hover::after {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.img-container {
+    aspect-ratio: 1/1;
+    background: linear-gradient(135deg, #2d3748, #1a202c);
+    position: relative;
+    overflow: hidden;
+}
+
+.brawler-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brawler-card:hover .brawler-img {
+    transform: scale(1.15) rotate(2deg);
+}
+
+/* Status Bars */
+.stat-bar-container {
+    height: 12px;
+    background-color: #2d3748;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 1s ease-out;
+}
+
+.footer {
+    background-color: #05070a;
+    padding: 6rem 1.5rem;
+    text-align: center;
+    border-top: 2px solid #1a202c;
+}
+
+.footer p {
+    letter-spacing: 0.1em;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+    .brawler-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+}
+/* Modal Animation */
+#brawler-modal:not(.hidden) {
+    display: flex;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* クリック可能であることを示す */
+.brawler-card {
+    cursor: pointer;
+}

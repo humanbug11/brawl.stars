@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brawl Stars Fan Hub | Shelly to Sirius</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-white font-sans overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/95 border-b-2 border-yellow-500 p-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-yellow-500 rounded-lg flex items-center justify-center text-black font-black text-2xl shadow-glow">B</div>
+                <span class="text-2xl brawl-font text-yellow-400 italic hidden sm:block uppercase">Brawl Insights</span>
+            </div>
+            <div class="flex gap-4 items-center">
+                <input type="text" id="brawler-search" placeholder="キャラ名で検索..." class="search-input">
+                <button class="store-btn hidden md:block">UPDATE</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="badge mb-4">SEASON 2026: THE SHADOW</div>
+            <h1 class="text-5xl md:text-7xl brawl-font mb-4">COMPLETE<br><span class="text-yellow-400">BRAWLER GUIDE</span></h1>
+            <p class="font-bold text-zinc-400">シェリーから最新のシリウスまで。全キャラクターのステータスと特徴を網羅。</p>
+        </div>
+    </header>
+
+    <!-- Encyclopedia Section -->
+    <main id="encyclopedia" class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Filter Bar -->
+        <div class="filter-bar-container mb-10 overflow-x-auto pb-4">
+            <div class="flex gap-3 justify-start lg:justify-center min-w-max" id="rarity-filters">
+                <button class="filter-btn active-filter" data-rarity="all">All</button>
+                <button class="filter-btn border-rare" data-rarity="rare">Rare</button>
+                <button class="filter-btn border-super-rare" data-rarity="super-rare">Super Rare</button>
+                <button class="filter-btn border-epic" data-rarity="epic">Epic</button>
+                <button class="filter-btn border-mythic" data-rarity="mythic">Mythic</button>
+                <button class="filter-btn border-legendary" data-rarity="legendary">Legendary</button>
+            </div>
+        </div>
+
+        <!-- The Grid -->
+        <div id="brawler-container" class="brawler-grid">
+            <!-- JavaScript will inject cards here -->
+        </div>
+
+        <!-- No Results -->
+        <div id="no-results" class="hidden text-center py-24 text-zinc-600 font-black text-3xl">
+            キャラクターが見つかりません
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="text-5xl mb-6 opacity-30"><i class="fas fa-skull-crossbones"></i></div>
+        <p class="text-zinc-500 font-bold italic mb-2 uppercase tracking-widest">Brawler Database: <span id="counter" class="text-yellow-500">0</span> Entries</p>
+        <p class="text-zinc-700 text-xs font-bold">IMAGES TO BE ADDED MANUALLY TO /images/ FOLDER</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <div id="brawler-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
+    <div class="bg-zinc-900 border-2 border-yellow-500 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative">
+        <button id="close-modal" class="absolute top-4 right-4 text-3xl text-zinc-500 hover:text-white transition">&times;</button>
+        <div id="modal-content" class="p-8">
+            </div>
+    </div>
+</div>
+</body>
+</html>
